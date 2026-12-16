@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>ALL WIN MAIL | ARMYゲン担ぎ</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#1c1c1e;--panel2:#2c2c2e;--line:#38383a;--muted:#a1a1aa;--blue:#60a5fa;--purple:#b79aff;--green:#55d69a}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans",Meiryo,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}.app{max-width:520px;min-height:100svh;margin:auto;background:#09090b;position:relative;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.status{height:48px;padding:12px 22px 0;display:flex;justify-content:space-between;font-weight:700;font-size:15px;letter-spacing:.2px}
+.top{padding:22px 20px 14px;display:flex;align-items:center;justify-content:space-between}.top h1{font-size:30px;margin:0;letter-spacing:-1px}.top small{color:var(--muted)}
+.search{margin:0 16px 16px;background:#242426;border-radius:12px;padding:11px 14px;color:#9b9ba1;font-size:15px}
+.toolbar{padding:0 20px 10px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.mail-list{background:var(--panel);border-radius:18px 18px 0 0;overflow:hidden}
+.mail{display:flex;gap:12px;padding:16px 15px;border-bottom:1px solid #3a3a3c;min-height:96px;cursor:pointer;transition:background .15s}
+.mail:active{background:#38383a}.mail.read{opacity:.48}.avatar{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:linear-gradient(145deg,#8c6acb,#59428d);display:grid;place-items:center;font-size:21px;font-weight:800}
+.avatar.note{background:linear-gradient(145deg,#d68cb8,#9d628d)}.mailbody{min-width:0;flex:1}.senderline{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}.time{color:#a1a1aa;font-weight:500;font-size:12px;white-space:nowrap}.subject{font-size:15px;font-weight:700;margin:5px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview{font-size:12px;color:#b5b5bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:7px;flex:0 0 7px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(9,9,11,.85),#09090b 28%);z-index:5}
+.primary{width:100%;border:0;border-radius:15px;padding:16px;background:#7655ad;color:white;font-weight:800;font-size:16px;box-shadow:0 5px 18px #0008}.primary:disabled{background:#38343f;color:#85818b;cursor:not-allowed}.subnote{text-align:center;color:#9996a1;font-size:11px;margin-top:8px}
+.screen{display:none}.screen.active{display:block}.intro{padding:50px 25px 35px;text-align:center}.logo{width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#b99be8,#674a9e);display:grid;place-items:center;font-size:34px;margin:10px auto 24px;box-shadow:0 12px 35px #7253a955}.intro h2{font-size:27px;line-height:1.35;margin:0 0 12px}.intro p{color:#b5b5bb;line-height:1.8;font-size:14px}.info{margin:22px 0;background:#1b1b1e;border:1px solid #353539;border-radius:15px;padding:15px;text-align:left;font-size:12px;line-height:1.8;color:#c5c5cb}
+.detail-head{padding:12px 18px 15px;display:flex;align-items:center;gap:12px}.back{border:1px solid #5b5b60;background:#242426;border-radius:50%;width:42px;height:42px;font-size:24px}.detail{background:var(--panel);border-radius:18px 18px 0 0;min-height:65vh;padding:22px 19px 35px}.detail-sender{display:flex;align-items:center;gap:12px;margin-bottom:24px}.detail-sender .avatar{width:48px;height:48px}.detail-sender strong{display:block;font-size:15px}.detail-sender small{color:var(--muted);font-size:12px}.detail-subject{font-size:23px;line-height:1.45;font-weight:800;margin:0 0 24px}.mail-copy{font-size:15px;line-height:1.9;color:#e8e8eb}.rule{border:0;border-top:1px solid #555;margin:20px 0}.resultbox{margin:20px 0;padding:19px 16px;background:#242426;border:1px solid #44444a;border-radius:14px}.resulttag{font-size:12px;color:#bcb5ca;letter-spacing:1px}.result{font-size:30px;font-weight:900;margin:7px 0 15px;color:var(--green)}.result.lose{color:#c8c8ce}.kv{display:grid;grid-template-columns:92px 1fr;gap:9px 8px;font-size:14px}.kv span:nth-child(odd){color:#aaaab1}.fine{font-size:11px;color:#a3a3aa;line-height:1.7;margin-top:20px}.counter{color:#b9b9c0;font-size:12px}
+.endpage{text-align:center;padding:55px 24px}.endpage .logo{margin-top:15px}.endpage h2{font-size:27px}.endpage p{color:#c3c3c8;line-height:1.8}.pill{display:inline-block;background:#29232f;color:#d8c5ff;padding:7px 12px;border-radius:30px;font-size:12px;margin:6px}
+@media(min-width:600px){body{background:#171719}.app{box-shadow:0 0 45px #0008}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="status"><span>20:22 ◢</span><span>▮▮▮ 4G　▰</span></div>
+
+  <section id="intro" class="screen active">
+    <div class="intro">
+      <div class="logo">💜</div>
+      <h2>全部当選を願って。<br>ゲン担ぎメール</h2>
+      <p>受信トレイに届いた抽選結果を、<br>ひとつずつ開いてみよう。</p>
+      <div class="info">このサイトはARMYによる非公式のファン制作コンテンツです。表示される当選結果・メールはすべて架空のシミュレーションであり、実際の抽選やチケット販売とは一切関係ありません。</div>
+      <button class="primary" id="start">受信メールを開く</button>
+      <div class="subnote">ALL WIN MAIL · UNOFFICIAL FAN PROJECT</div>
+    </div>
+  </section>
+
+  <section id="inbox" class="screen">
+    <div class="top"><div><h1>受信</h1><small id="mailcount">メール</small></div><small>編集　•••</small></div>
+    <div class="search">⌕　メールを検索</div>
+    <div class="toolbar"><span id="count">未読メール</span><span>● 未読</span></div>
+    <div class="mail-list" id="mailList"></div>
+  </section>
+
+  <section id="detail" class="screen">
+    <div class="detail-head"><button class="back" id="back">‹</button><span class="counter" id="detailCount"></span><span style="margin-left:auto;color:#aaa">⌑　▢　↩</span></div>
+    <div class="detail" id="detailContent"></div>
+  </section>
+
+  <section id="finished" class="screen">
+    <div class="endpage">
+      <div class="logo">💜</div>
+      <span class="pill">ALL MAILS OPENED</span>
+      <h2>ゲン担ぎ完了！</h2>
+      <p>すべてのメールを開封しました。<br>この願いが、素敵な結果につながりますように。</p>
+      <p style="font-size:12px">※表示された結果は非公式のシミュレーションです。</p>
+      <button class="primary" id="again">もう一度ゲン担ぎする</button>
+      <button class="primary" id="toInbox" style="margin-top:10px;background:#343238">受信トレイに戻る</button>
+    </div>
+  </section>
+
+  <div class="bottom" id="bottom" style="display:none">
+    <button class="primary" id="finish" disabled>すべてのメールを開封してください</button>
+    <div class="subnote" id="bottomNote">メールを開くと既読になります</div>
+  </div>
+</div>
+<script>
+const shows = [
+ {date:"2027年3月27日（土）",time:"18:30（仮）",venue:"大和ハウス プレミストドーム",city:"札幌"},
+ {date:"2027年3月28日（日）",time:"18:30（仮）",venue:"大和ハウス プレミストドーム",city:"札幌"},
+ {date:"2027年4月8日（木）",time:"18:30（仮）",venue:"MUFGスタジアム（国立競技場）",city:"東京"},
+ {date:"2027年4月10日（土）",time:"18:30（仮）",venue:"MUFGスタジアム（国立競技場）",city:"東京"},
+ {date:"2027年4月11日（日）",time:"18:30（仮）",venue:"MUFGスタジアム（国立競技場）",city:"東京"}
+];
+const price={VVIP:"65,000円",VIP:"45,000円",SS:"35,000円",S:"25,000円",A:"20,000円"};
+let mails=[],opened=new Set(),current=0;
+const $=id=>document.getElementById(id);
+function makeResults(){
+ mails=[]; opened=new Set();
+ shows.forEach((show,i)=>{
+   // Upper-category result is separate; lower-category result guarantees a win.
+   const upperWin=Math.random()<.11;
+   const upperTier=upperWin?(Math.random()<.18?"VVIP":"VIP"):null;
+   const lowerTier=show.city==="札幌"?(Math.random()<.42?"SS":"S"):(Math.random()<.32?"SS":(Math.random()<.2?"A":"S"));
+   mails.push({id:"u"+i,kind:"upper",show,win:upperWin,tier:upperTier,subject:`【シミュレーション】抽選結果のお知らせ｜${show.date}`});
+   mails.push({id:"l"+i,kind:"lower",show,win:true,tier:lowerTier,subject:`【シミュレーション】抽選結果のお知らせ｜${show.date}`});
+ });
+ // A few fan-made atmosphere mails, clearly fictional
+ mails.push({id:"letter",kind:"note",subject:"いつも頑張っているあなたへ 💜",sender:"ARMY LETTER",preview:"チケットの結果を待つ時間も、大切な思い出の一部。"});
+ mails.push({id:"countdown",kind:"note",subject:"LIVE DAYを楽しみに！",sender:"ARMY NOTE",preview:"その日が来るまで、わくわくする気持ちを大切に。"});
+}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");$("bottom").style.display=(id==="inbox"||id==="detail")?"block":"none";}
+function renderInbox(){
+ $("mailList").innerHTML="";
+ const sorted=[...mails].sort((a,b)=> (a.kind==="note"?-1:b.kind==="note"?1:0));
+ sorted.forEach((m)=>{
+  const read=opened.has(m.id), item=document.createElement("div");
+  item.className="mail"+(read?" read":"");
+  const sender=m.kind==="note"?(m.sender||"ARMY LETTER"):"SIMULATION TICKET";
+  const preview=m.kind==="note"?m.preview:"このたびはご応募いただき、ありがとうございました。抽選結果は……";
+  item.innerHTML=`<div class="avatar ${m.kind==="note"?"note":""}">${m.kind==="note"?"💜":"✉"}</div><div class="mailbody"><div class="senderline"><span>${sender}</span><span class="time">18:04</span></div><div class="subject">${m.subject}</div><div class="preview">${preview}</div></div>${read?"":'<span class="dot"></span>'}`;
+  item.addEventListener("click",()=>openMail(m.id));$("mailList").appendChild(item);
+ });
+ const n=mails.length-opened.size;
+ $("mailcount").textContent=`${mails.length}件のメッセージ`;
+ $("count").textContent=n?`未読 ${n}件`:"すべて既読";
+ $("finish").disabled=n>0;
+ $("finish").textContent=n?`あと${n}件のメールを開封してください`:"ゲン担ぎを終了する";
+ $("bottomNote").textContent=n?"すべてのメールを開くと終了できます":"すべて開封しました！終了できます";
+}
+function openMail(id){
+ current=mails.findIndex(m=>m.id===id);const m=mails[current];opened.add(id);
+ $("detailCount").textContent=`${current+1} / ${mails.length}`;
+ if(m.kind==="note"){
+  $("detailContent").innerHTML=`<div class="detail-sender"><div class="avatar note">💜</div><div><strong>${m.sender}</strong><small>宛先：あなた　16:30</small></div></div><h2 class="detail-subject">${m.subject}</h2><div class="mail-copy">${m.preview}<br><br>毎日いろいろなことを頑張っているあなたへ。<br>大好きな音楽と、楽しみにしている時間が、明日への力になりますように。<br><br>いつも応援しているARMYより 💜</div><p class="fine">※ファン制作の架空のメールです。</p>`;
+ }else{
+  const label=m.kind==="upper"?"上位席種（VVIP・VIP）":"一般席種（SS・S・A）";
+  const headline=m.win?"当選いたしました":"今回はご用意できませんでした";
+  const cls=m.win?"":"lose";
+  const details=m.win?`<div class="kv"><span>公演タイトル</span><b>BTS ARIRANG WORLD TOUR IN JAPAN</b><span>公演日</span><b>${m.show.date}</b><span>開演時間</span><b>${m.show.time}</b><span>会場名</span><b>${m.show.venue}</b><span>席種</span><b>${m.tier}席</b><span>チケット料金</span><b>${price[m.tier]}</b></div>`:`<div class="mail-copy">誠に残念ながら、今回のお申し込みではご用意できませんでした。</div>`;
+  $("detailContent").innerHTML=`<div class="detail-sender"><div class="avatar">✉</div><div><strong>SIMULATION TICKET</strong><small>宛先：あなた　18:04</small></div></div><h2 class="detail-subject">【シミュレーション】抽選結果のお知らせ</h2><div class="mail-copy">このたびは、BTS ARIRANG WORLD TOUR IN JAPANのチケットにご応募いただき、誠にありがとうございました。<br><br>厳正なる抽選を行った結果をお知らせいたします。</div><hr class="rule"><div class="resultbox"><div class="resulttag">${label} 抽選結果</div><div class="result ${cls}">${headline}</div>${details}</div><p class="fine">※このメールはファン制作の非公式シミュレーションです。実際の抽選結果・チケット販売元・BTSおよび関係各社とは一切関係ありません。公演日程・開演時間・会場・料金もデモ用の仮設定を含みます。</p>`;
+ }
+ renderInbox();showScreen("detail");
+}
+$("start").onclick=()=>{makeResults();renderInbox();showScreen("inbox")};
+$("back").onclick=()=>{renderInbox();showScreen("inbox")};
+$("finish").onclick=()=>{if(opened.size===mails.length)showScreen("finished")};
+$("again").onclick=()=>{makeResults();renderInbox();showScreen("inbox")};
+$("toInbox").onclick=()=>{renderInbox();showScreen("inbox")};
+</script>
+</body>
+</html>
