@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21133d">
+<title>ARMY当選祈願 | BTS ARIRANG JAPAN</title>
+<style>
+:root{--lav:#d8c4ff;--purple:#9b77e8;--deep:#21133d;--mint:#a8e8c4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#4b3475 0,#21133d 48%,#120d22 100%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:480px;margin:auto;min-height:100vh;padding:24px 18px 100px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.15em;color:#d9cbff}
+.logo{font-size:12px;letter-spacing:.22em;font-weight:700}
+.hero{text-align:center;padding:52px 10px 32px}
+.kicker{font-size:11px;letter-spacing:.2em;color:#d5c1ff}
+h1{font-size:34px;line-height:1.15;margin:12px 0;color:#fff;text-shadow:0 0 25px #a98aff}
+.hero p{font-size:13px;color:#d8cafa;line-height:1.9}
+.clovers{font-size:35px;letter-spacing:12px;margin:22px 0;animation:float 4s ease-in-out infinite}
+.primary{width:100%;padding:16px;border-radius:999px;background:linear-gradient(120deg,#d9c4ff,#a987f0);color:#281847;font-weight:700;box-shadow:0 8px 30px #8c6bd455}
+.secondary{width:100%;padding:13px;border:1px solid #a78be066;border-radius:999px;background:#ffffff0a;color:#f1eaff;font-weight:600}
+.disclaimer{font-size:10px;color:#a99bc7;line-height:1.7;text-align:center;margin:20px 5px}
+.screen{display:none}.screen.active{display:block}
+.mailbox{margin-top:26px;background:#f8f7fb;color:#241d31;border-radius:25px;padding:18px 14px 20px;box-shadow:0 18px 55px #0004}
+.mail-head{display:flex;justify-content:space-between;align-items:center;padding:0 5px 14px}
+.mail-head h2{margin:0;font-size:24px}.mail-head span{font-size:11px;color:#827b8e}
+.mailrow{display:flex;gap:12px;align-items:center;padding:15px 7px;border-top:1px solid #e9e5ef;width:100%;text-align:left;background:transparent;color:#251e32}
+.mail-icon{width:42px;height:42px;flex:none;border-radius:13px;background:linear-gradient(135deg,#a98bea,#7654bd);display:grid;place-items:center;color:white;font-size:19px}
+.mailcopy{min-width:0;flex:1}.sender{font-size:13px;font-weight:700;display:flex;justify-content:space-between}.subject{font-size:13px;font-weight:700;margin:4px 0}.snippet{font-size:11px;color:#827b8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:7px;height:7px;background:#4886f4;border-radius:50%;flex:none}.mailrow.read{opacity:1}
+.mail-body{background:#f8f7fb;color:#281f39;border-radius:25px;padding:22px 18px;margin-top:24px}
+.back{background:none;color:#d9caff;font-weight:600;padding:10px 0}
+.mail-body .senderline{font-size:12px;color:#81778f;margin-bottom:18px}
+.mail-body h3{font-size:17px;margin:0 0 20px}
+.bigwin{background:linear-gradient(145deg,#f1e8ff,#fff);border-radius:20px;padding:26px 14px;text-align:center;color:#7049b7}
+.bigwin .win{font-size:29px;font-weight:800;line-height:1.4}.bigwin .clover{font-size:42px;margin:12px}
+.mail-body p{font-size:13px;line-height:1.9}
+.fixedbottom{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#21133d00,#21133df2 35%);display:none;z-index:5}.fixedbottom.show{display:block}.fixedbottom button{max-width:444px;display:block;margin:auto}
+.prayer{text-align:center;padding:36px 8px 18px;position:relative}
+.prayer h2{font-size:27px;line-height:1.5;text-shadow:0 0 20px #c4a4ff;margin:20px 0}
+.prayer p{font-size:13px;color:#e0d5ff;line-height:2}
+.prayer .floating{font-size:30px;letter-spacing:9px;margin:25px 0}
+.wallpaper{aspect-ratio:9/19.5;width:min(100%,300px);margin:22px auto;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px #0006;border:4px solid #ffffff25;background:#5a3c91}
+.wallpaper svg{width:100%;height:100%;display:block}
+.wallpaper-actions{display:grid;gap:12px}
+.confetti{position:fixed;top:-50px;z-index:20;pointer-events:none;font-size:22px;animation:fall linear forwards;will-change:transform,opacity}
+.modalback{position:fixed;inset:0;background:#090514d9;display:none;align-items:center;justify-content:center;padding:24px;z-index:30;backdrop-filter:blur(8px)}.modalback.show{display:flex}.modal{width:min(100%,360px);background:linear-gradient(145deg,#39265e,#211536);border:1px solid #cbb3ff66;border-radius:26px;padding:27px 22px;text-align:center;box-shadow:0 20px 80px #0008}.modal h2{font-size:22px;margin:0 0 10px}.modal p{font-size:13px;line-height:1.9;color:#e2d6ff}.modalbuttons{display:grid;gap:10px;margin-top:20px}.countscreen{position:fixed;inset:0;z-index:25;background:radial-gradient(circle,#49316f,#140d25 75%);display:none;align-items:center;justify-content:center;text-align:center}.countscreen.show{display:flex}.countnumber{font-size:100px;font-weight:800;color:#fff;text-shadow:0 0 35px #c5a3ff;animation:pulse .8s ease-in-out infinite}.countlabel{font-size:13px;letter-spacing:.25em;color:#e0d0ff;margin-top:12px}.luckyquote{margin:24px auto 20px;padding:20px 16px;border:1px solid #d9c4ff55;border-radius:20px;background:#ffffff0c;max-width:360px}.luckyquote .phrase{font-size:19px;font-weight:700;line-height:1.7}.luckyquote .translation{font-size:11px;color:#cbb9ed;margin-top:8px}.luckyquote .country{font-size:10px;color:#a995d0;letter-spacing:.12em;margin-bottom:8px}.songcard{margin:22px auto;padding:17px;border-radius:18px;background:#ffffff0c;border:1px solid #ffffff22;max-width:360px}.songcard small{display:block;color:#cdbde9;margin-top:6px;line-height:1.7}.prayer-actions{display:grid;gap:11px;margin-top:25px}@keyframes pulse{50%{transform:scale(1.08);text-shadow:0 0 55px #fff}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.footer{font-size:10px;color:#9d8dbb;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="logo">ARMY 当選祈願</span><span>ARMY’S LUCKY MOMENT 🍀</span></div>
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="kicker">BTS ARIRANG · JAPAN</div>
+      <h1>ARMY<br>当選祈願</h1>
+      <p>あなたの願いに、たくさんの幸運が訪れますように。<br>夢のようなひとときを、ここから。</p>
+      <div class="clovers">🍀 ✨ 🍀</div>
+      <button class="primary" onclick="showSoundPrompt()">祈願をはじめる　✦</button>
+      <p class="disclaimer">ファン制作の非公式シミュレーションサイトです。<br>実際の抽選結果・公式情報とは一切関係ありません。</p>
+    </div>
+  </section>
+
+  <section id="inbox" class="screen">
+    <button class="back" onclick="show('home')">‹　ホームへ戻る</button>
+    <div class="mailbox">
+      <div class="mail-head"><h2>受信</h2><span>メール 1通</span></div>
+      <button class="mailrow" id="mailrow" onclick="openMail()">
+        <div class="mail-icon">✉</div>
+        <div class="mailcopy">
+          <div class="sender"><span>SIMULATION TICKET</span><span>今</span></div>
+          <div class="subject">【𝗦𝗶𝗺𝘂𝗹𝗮𝘁𝗶𝗼𝗻 ticket】抽選結果のお知らせ</div>
+          <div class="snippet">このたびはご応募いただき、誠にありがとうございました。抽選結果をお知らせいたします……</div>
+        </div><span class="dot" id="dot"></span>
+      </button>
+    </div>
+    <p class="disclaimer">このメールはサイト内で表示される架空の演出です。</p>
+  </section>
+
+  <section id="email" class="screen">
+    <button class="back" onclick="show('inbox')">‹　受信トレイに戻る</button>
+    <div class="mail-body">
+      <div class="senderline"><b>SIMULATION TICKET</b><br>宛先：あなた</div>
+      <h3>【𝗦𝗶𝗺𝘂𝗹𝗮𝘁𝗶𝗼𝗻 ticket】抽選結果のお知らせ</h3>
+      <p>このたびは、BTS ARIRANG WORLD TOUR IN JAPANをイメージした当選祈願シミュレーションにご参加いただき、ありがとうございます。</p>
+      <div class="bigwin"><div class="clover">🍀</div><div class="win">当選いたしました！</div><div>おめでとうございます ✨</div></div>
+      <p>あなたに幸運が訪れますように。大切な願いが叶うことを心から祈っています。</p>
+      <p style="font-size:10px;color:#8b819b">※ファン制作の非公式シミュレーション結果です。実際の抽選結果とは一切関係ありません。</p>
+      <button class="primary" onclick="beginPrayer()">🍀 当選祈願をする</button>
+    </div>
+  </section>
+
+  <section id="prayer" class="screen">
+    <div class="prayer">
+      <div class="kicker">A LITTLE PRAYER FOR ARMY</div>
+      <div class="floating">🍀 ✨ 💜 ✨ 🍀</div>
+      <h2>あなたに<br>幸運が訪れますように</h2>
+      <p>大切な想いが届きますように。<br>BTSと過ごす夢のような時間が、<br>あなたに訪れますように。</p>
+      <div class="luckyquote" id="luckyquote"><div class="country" id="luckcountry">A MESSAGE FROM THE WORLD</div><div class="phrase" id="luckphrase">행운이 찾아오길 바랍니다 🍀</div><div class="translation" id="lucktranslation">[訳：幸運が訪れますように]</div></div>
+      <button class="secondary" onclick="nextLuckyMessage()">別の国の幸運の言葉を見る　↻</button>
+      <div class="songcard"><b>🎧 今日のおすすめ BTS SONG</b><div id="songname" style="font-size:19px;margin-top:8px">Mikrokosmos</div><small id="songnote">世界中のARMYと同じ空を見上げるような一曲。</small></div>
+      <div class="prayer-actions"><button class="primary" onclick="showWallpaper()">幸運の壁紙を受け取る　✦</button><button class="secondary" onclick="finish()">祈願を終了する</button></div>
+      <p class="extra-luck" style="font-size:11px;color:#cbb9ed;line-height:1.8">世界のどこかで、あなたの幸運を願う言葉が届いています。🍀</p>
+    </div>
+  </section>
+
+  <section id="gift" class="screen">
+    <div class="hero" style="padding-top:28px">
+      <div class="kicker">LUCKY GIFT</div>
+      <h1 style="font-size:29px">幸運の壁紙 GET！</h1>
+      <p>あなたの願いに、クローバーの幸運を。<br>大切に保存してね 🍀</p>
+    </div>
+    <div class="wallpaper" id="wallpaper">
+      <svg id="wallsvg" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cbb7ff"/><stop offset=".48" stop-color="#8d6bc9"/><stop offset="1" stop-color="#35225f"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <rect width="390" height="844" fill="url(#bg)"/>
+        <circle cx="190" cy="300" r="230" fill="url(#glow)" opacity=".42"/>
+        <g fill="#d8ffd9" opacity=".88">
+          <text x="30" y="130" font-size="45">🍀</text><text x="290" y="185" font-size="36">🍀</text><text x="48" y="380" font-size="32">🍀</text><text x="310" y="440" font-size="46">🍀</text><text x="85" y="600" font-size="38">🍀</text><text x="270" y="710" font-size="32">🍀</text><text x="165" y="760" font-size="26">🍀</text>
+        </g>
+        <g fill="#fff" opacity=".9"><circle cx="75" cy="210" r="3"/><circle cx="320" cy="300" r="4"/><circle cx="150" cy="450" r="3"/><circle cx="280" cy="550" r="3"/><circle cx="60" cy="680" r="4"/><circle cx="220" cy="120" r="3"/><text x="105" y="260" font-size="24">✦</text><text x="260" y="390" font-size="26">✧</text><text x="40" y="520" font-size="25">✦</text><text x="300" y="620" font-size="24">✧</text></g>
+        <text x="195" y="330" text-anchor="middle" fill="#fff" font-size="14" letter-spacing="5">BTS ARIRANG · JAPAN</text>
+        <text x="195" y="390" text-anchor="middle" fill="#fff" font-size="39" font-weight="700">LUCKY</text>
+        <text x="195" y="440" text-anchor="middle" fill="#fff" font-size="39" font-weight="700">ARMY</text>
+        <text x="195" y="490" text-anchor="middle" fill="#f0e5ff" font-size="17">幸運が訪れますように</text>
+        <text x="195" y="530" text-anchor="middle" fill="#fff" font-size="35">🍀 💜 🍀</text>
+        <text x="195" y="790" text-anchor="middle" fill="#f0e5ff" font-size="11" letter-spacing="3">ARMY 当選祈願 · FAN MADE</text>
+      </svg>
+    </div>
+    <div class="wallpaper-actions">
+      <button class="primary" onclick="downloadWallpaper()">壁紙を保存する　↓</button>
+      <button class="secondary" onclick="restart()">もう一度当選祈願する</button>
+    </div>
+    <p class="disclaimer">壁紙はファン制作のオリジナルデザインです。</p>
+  </section>
+  <div class="footer">FAN MADE · UNOFFICIAL SIMULATION · ARMY WITH LOVE 💜</div>
+</div>
+<div class="fixedbottom" id="fixedbottom"><button class="secondary" onclick="finish()">祈願を終了する</button></div>
+<div class="modalback" id="soundmodal"><div class="modal"><div style="font-size:34px;margin-bottom:10px">🎧 💜 🍀</div><h2>音あり推奨♪</h2><p>心臓の鼓動や通知音と一緒に、<br>当落発表の瞬間を楽しみますか？</p><div class="modalbuttons"><button class="primary" onclick="startCountdown(true)">音を出してはじめる</button><button class="secondary" onclick="startCountdown(false)">音なしではじめる</button></div></div></div>
+<div class="countscreen" id="countscreen"><div><div class="countnumber" id="countnumber">3</div><div class="countlabel">THE MOMENT OF TRUTH</div><p style="color:#d9caff;font-size:13px;margin-top:24px">あなたに幸運が訪れますように 🍀</p></div></div>
+<script>
+let soundEnabled=false,audioContext=null;
+const luckyMessages=[
+{country:'KOREA · 한국어',phrase:'행운이 찾아오길 바랍니다 🍀',translation:'[訳：幸運が訪れますように]'},
+{country:'ENGLISH',phrase:'Wishing you all the luck in the world. ✨',translation:'[訳：世界中の幸運があなたに訪れますように]'},
+{country:'FRANCE · FRANÇAIS',phrase:'Que la chance soit avec toi. 🍀',translation:'[訳：幸運があなたとともにありますように]'},
+{country:'ITALIA · ITALIANO',phrase:'Che la fortuna sia con te. 🌟',translation:'[訳：幸運があなたとともにありますように]'},
+{country:'ESPAÑA · ESPAÑOL',phrase:'¡Que la suerte te acompañe! 💜',translation:'[訳：幸運があなたに寄り添いますように]'},
+{country:'DEUTSCH',phrase:'Viel Glück und alles Gute! 🍀',translation:'[訳：たくさんの幸運と良いことがありますように]'},
+{country:'PORTUGUÊS',phrase:'Que a sorte esteja com você. 🌈',translation:'[訳：幸運があなたとともにありますように]'},
+{country:'中文',phrase:'愿幸运一直陪伴着你。🍀',translation:'[訳：幸運がいつもあなたとともにありますように]'},
+{country:'ไทย · THAI',phrase:'ขอให้โชคดีนะ 🍀',translation:'[訳：幸運でありますように]'},
+{country:'日本語',phrase:'あなたに、たくさんの幸運が訪れますように。🍀',translation:''},
+{country:'HAWAIIAN',phrase:'Pōmaikaʻi iā ʻoe! 🌺',translation:'[訳：あなたに幸運がありますように]'},
+{country:'LATIN',phrase:'Fortuna tecum sit. ✨',translation:'[訳：幸運があなたとともにありますように]'}];
+const songs=[['Mikrokosmos','世界中のARMYと同じ空を見上げるような一曲。'],['Magic Shop','不安な気持ちにそっと寄り添ってくれる一曲。'],['Yet To Come','これから先の幸せを信じたくなる一曲。'],['Answer: Love Myself','自分自身にも幸運を贈りたくなる一曲。'],['Permission to Dance','喜びを思いきり分かち合いたい日に。'],['So What','願いを胸に、前向きな気持ちになれる一曲。'],['Life Goes On','どんな結果の日にも明日へ進むための一曲。']];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('fixedbottom').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+function showSoundPrompt(){document.getElementById('soundmodal').classList.add('show')}
+function startCountdown(withSound){soundEnabled=withSound;document.getElementById('soundmodal').classList.remove('show');document.getElementById('countscreen').classList.add('show');let count=3;const el=document.getElementById('countnumber');el.textContent=count;if(soundEnabled){try{audioContext=new(window.AudioContext||window.webkitAudioContext)();heartbeat()}catch(e){soundEnabled=false}}const timer=setInterval(()=>{count--;if(count>0){el.textContent=count;if(soundEnabled)heartbeat()}else{clearInterval(timer);el.textContent='💜';if(soundEnabled)notificationSound();setTimeout(()=>{document.getElementById('countscreen').classList.remove('show');openInbox();if(soundEnabled)mailArrival()},650)}},1000)}
+function tone(freq,duration,type='sine',volume=.08,delay=0){if(!audioContext||!soundEnabled)return;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioContext.currentTime+delay);gain.gain.exponentialRampToValueAtTime(volume,audioContext.currentTime+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+delay+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start(audioContext.currentTime+delay);osc.stop(audioContext.currentTime+delay+duration+.03)}
+function heartbeat(){tone(68,.16,'sine',.15);tone(54,.2,'sine',.12,.19)}function notificationSound(){tone(880,.13,'sine',.12);tone(1175,.22,'sine',.1,.14)}function mailArrival(){tone(988,.12,'sine',.08);tone(1318,.2,'sine',.08,.13)}
+function openInbox(){show('inbox')}
+function openMail(){document.getElementById('mailrow').classList.add('read');document.getElementById('dot').style.display='none';show('email');cloverRain(180,true)}
+function beginPrayer(){show('prayer');nextLuckyMessage();setSong();cloverRain(100,true)}
+function showWallpaper(){show('gift');cloverRain(260,true)}function finish(){show('home')}function restart(){show('home')}
+function nextLuckyMessage(){const item=luckyMessages[Math.floor(Math.random()*luckyMessages.length)];document.getElementById('luckcountry').textContent=item.country;document.getElementById('luckphrase').textContent=item.phrase;const trans=document.getElementById('lucktranslation');trans.textContent=item.translation;trans.style.display=item.translation?'block':'none'}
+function setSong(){const item=songs[Math.floor(Math.random()*songs.length)];document.getElementById('songname').textContent=item[0];document.getElementById('songnote').textContent=item[1]}
+function cloverRain(n,burst=false){const chars=['🍀','✨','💜','✧','🌈','🌟','🦋','💫','🎉','🌸','⭐','🪄','🪽','💖','🎊'];for(let i=0;i<n;i++){const e=document.createElement('div');e.className='confetti';e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(burst?18+Math.random()*34:20+Math.random()*15)+'px';e.style.animationDuration=(burst?2.1+Math.random()*3.2:3+Math.random()*4)+'s';e.style.animationDelay=(burst?Math.random()*.75:Math.random()*1.4)+'s';if(burst)e.style.filter='drop-shadow(0 0 9px #fff8)';document.body.appendChild(e);setTimeout(()=>e.remove(),burst?6500:8500)}}
+function downloadWallpaper(){const svg=document.getElementById('wallsvg');const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ALL_WIN_PRAYER_wallpaper.svg';a.click();URL.revokeObjectURL(url)}
+</script>
+</body></html>
